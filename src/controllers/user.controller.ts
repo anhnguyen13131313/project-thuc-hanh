@@ -1,16 +1,20 @@
-import e, { Request, Response } from "express";
-import { handleCreateUser } from "../service/user.service";
+import { Request, Response } from "express";
+import { getAllUsers, handleCreateUser } from "../service/user.service";
 
-const getHomePage = (req: Request, res: Response) => {
-  return res.render("home");
+const getHomePage = async (req: Request, res: Response) => {
+  const users = await getAllUsers();
+  return res.render("home", {
+    users: users,
+  });
 };
 const getCreateUserPage = (req: Request, res: Response) => {
   return res.render("create-user");
 };
-const postCreateUser = (req: Request, res: Response) => {
+const postCreateUser = async (req: Request, res: Response) => {
   const { fullName, email, address } = req.body;
 
-  handleCreateUser(fullName, email, address);
+  await handleCreateUser(fullName, email, address);
+  
   return res.redirect("/");
 };
 export { getHomePage, getCreateUserPage, postCreateUser };
