@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getAllUsers, handleCreateUser } from "../service/user.service";
+import { getAllUsers, handleCreateUser } from "service/user.service";
 
 const getHomePage = async (req: Request, res: Response) => {
   const users = await getAllUsers();
@@ -14,7 +14,7 @@ const postCreateUser = async (req: Request, res: Response) => {
   const { fullName, email, address } = req.body;
 
   await handleCreateUser(fullName, email, address);
-  
+
   return res.redirect("/");
 };
 export { getHomePage, getCreateUserPage, postCreateUser };
