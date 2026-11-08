@@ -1,13 +1,20 @@
 {
-  "version": "1.0.0",
+  "version": "0.2.0",
   "configurations": [
     {
       "name": "debug-hoidanit",
       "type": "node",
       "request": "launch",
-      "cwd": "${workspaceRoot}",
+      "cwd": "${workspaceFolder}",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start:debug"]
+      "windows": {
+        "runtimeExecutable": "npm.cmd"
+      },
+      "runtimeArgs": ["run", "start:debug"],
+      "port": 9229,
+      "restart": true,
+      "autoAttachChildProcesses": true,
+      "console": "integratedTerminal"
     }
   ]
 }

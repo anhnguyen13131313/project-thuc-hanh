@@ -29,4 +29,54 @@ const getAllUsers = async () => {
   }
 };
 
-export { handleCreateUser, getAllUsers };
+const handleDeleteUser = async (id: any) => {
+  const connection = await getConnection();
+  try {
+    const sql = "DELETE FROM `users` WHERE `id` = ? LIMIT 1";
+    const values = [id];
+
+    const [result, fields] = await connection.execute(sql, values);
+
+    console.log(result);
+    console.log(fields);
+  } catch (err) {
+    return [];
+  }
+};
+const getUserById = async (id: any) => {
+  const connection = await getConnection();
+  try {
+    const sql = "SELECT * FROM `users` WHERE `id` = ?";
+
+    const values = [id];
+
+    const [result, fields]: any = await connection.execute(sql, values);
+
+    return result[0];
+  } catch (err) {
+    return [];
+  }
+};
+
+const updateUserById = async (
+  id: string,
+  fullName: string,
+  email: string,
+  address: string,
+) => {
+  const connection = await getConnection();
+  try {
+    const sql =
+      "UPDATE `users` SET `name` = ?, `email` = ?, `address` = ?  WHERE `id` = ? LIMIT 1";
+    const values = [fullName, email, address, id];
+
+    const [result, fields] = await connection.execute(sql, values);
+  } catch (err) {}
+};
+export {
+  handleCreateUser,
+  getAllUsers,  
+  handleDeleteUser,
+  getUserById,
+  updateUserById,
+};

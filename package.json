@@ -35,6 +35,8 @@
     "@types/ejs": "3.1.5",
     "@types/express": "5.0.0",
     "nodemon": "3.1.9",
+    "prettier": "^3.9.10",
+    "prettier-plugin-ejs": "^1.0.3",
     "ts-node": "10.9.2",
     "tsconfig-paths": "4.2.0",
     "typescript": "5.7.3"
