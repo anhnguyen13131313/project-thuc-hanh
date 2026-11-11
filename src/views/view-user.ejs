@@ -15,11 +15,11 @@
     <div style="width: 600px; margin: auto">
       <h3 style="padding: 10px 0px">View detail a user</h3>
       <form action="/handle-update-user" method="post">
-        <input style="display: none;" name="id" value="<%= user.id%>">
+        <input style="display: none" name="id" value="<%= user.id%>" />
         <div class="mb-3">
           <label class="form-label">Name:</label>
           <input
-            value="<%= user.name%>"
+            value="<%= user.fullName%>"
             type="text"
             class="form-control"
             placeholder="your name"
@@ -33,12 +33,13 @@
             class="form-control"
             placeholder="name@example.com"
             name="email"
-            value="<%= user.email%>"
+            value="<%= user.username%>"
           />
         </div>
         <div class="mb-3">
           <label class="form-label">Address:</label>
-          <textarea class="form-control" rows="2" name="address" ><%= user.address%></textarea>
+          <textarea class="form-control" rows="2" name="address">
+<%= user.address%></textarea>
         </div>
         <div class="mb-3">
           <button type="submit" class="btn btn-warning">Update</button>

@@ -14,12 +14,12 @@ const getHomePage = async (req: Request, res: Response) => {
   });
 };
 const getCreateUserPage = (req: Request, res: Response) => {
-  return res.render("create-user");
+  return res.render("admin/user/create");
 };
 const postCreateUser = async (req: Request, res: Response) => {
   const { fullName, email, address } = req.body;
 
-  await handleCreateUser(fullName, email, address);
+  const a = await handleCreateUser(fullName, email, address);
 
   return res.redirect("/");
 };
@@ -30,26 +30,25 @@ const postDeleteUser = async (req: Request, res: Response) => {
   return res.redirect("/");
 };
 const getViewUser = async (req: Request, res: Response) => {
-  const {id} = req.params;
+  const { id } = req.params;
   //get user by id
   const user = await getUserById(id);
 
-  return res.render("view-user.ejs",{
+  return res.render("view-user.ejs", {
     user: user,
-  })
-
+  });
 };
-const postUpdateUser = async( req: Request, res: Response) => {
-  const { id, fullName, email, address } = req.body; 
+const postUpdateUser = async (req: Request, res: Response) => {
+  const { id, fullName, email, address } = req.body;
   //update user by Id
-  await updateUserById(id, fullName, email, address)
+  await updateUserById(id, fullName, email, address);
   return res.redirect("/");
-}
+};
 export {
   getHomePage,
   getCreateUserPage,
   postCreateUser,
   postDeleteUser,
   getViewUser,
-  postUpdateUser
+  postUpdateUser,
 };

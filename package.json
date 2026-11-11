@@ -26,6 +26,7 @@
   "author": "quocanh",
   "license": "ISC",
   "dependencies": {
+    "@prisma/client": "6.3.0",
     "dotenv": "16.4.7",
     "ejs": "3.1.10",
     "express": "5.0.1",
@@ -37,6 +38,7 @@
     "nodemon": "3.1.9",
     "prettier": "^3.9.10",
     "prettier-plugin-ejs": "^1.0.3",
+    "prisma": "6.3.0",
     "ts-node": "10.9.2",
     "tsconfig-paths": "4.2.0",
     "typescript": "5.7.3"
