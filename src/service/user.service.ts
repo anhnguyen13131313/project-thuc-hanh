@@ -22,6 +22,10 @@ const getAllUsers = async () => {
   const users = await prisma.user.findMany();
   return users;
 };
+const getAllRoles = async () => {
+  const roles = await prisma.role.findMany();
+  return roles;
+};
 
 const handleDeleteUser = async (id: any) => {
   const user = await prisma.user.delete({
@@ -64,4 +68,5 @@ export {
   handleDeleteUser,
   getUserById,
   updateUserById,
+  getAllRoles,
 };

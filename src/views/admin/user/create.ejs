@@ -15,6 +15,17 @@
       src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"
       crossorigin="anonymous"
     ></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+      $(document).ready(() => {
+        const avatarFile = $("#avatarFile");
+        avatarFile.change(function (e) {
+          const imgURL = URL.createObjectURL(e.target.files[0]);
+          $("#avatarPreview").attr("src", imgURL);
+          $("#avatarPreview").css({ display: "block" });
+        });
+      });
+    </script>
   </head>
 
   <body class="sb-nav-fixed">
@@ -28,15 +39,21 @@
             <h1 class="mt-4">Manage Users</h1>
             <ol class="breadcrumb mb-4">
               <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
-              <li class="breadcrumb-item active">Users</li>
+              <li class="breadcrumb-item active">
+                <a href="/admin/user">Users</a>
+              </li>
             </ol>
             <div class="row">
               <div class="col-6 mx-auto">
-                <div >
+                <div>
                   <h5 style="padding: 10px 0px">Create a user</h5>
-                  <form action="/handle-create-user" method="post">
+                  <form
+                    action="/admin/handle-create-user"
+                    method="post"
+                    enctype="multipart/form-data"
+                  >
                     <div class="mb-3">
-                      <label class="form-label">Name:</label>
+                      <label class="form-label">Full name:</label>
                       <input
                         type="text"
                         class="form-control"
@@ -50,9 +67,46 @@
                         type="email"
                         class="form-control"
                         placeholder="name@example.com"
-                        name="email"
+                        name="username"
                       />
                     </div>
+                    <div class="row mb-3">
+                      <div class="col-md-6">
+                        <label class="form-label">Phone</label>
+                        <input type="text" class="form-control" name="phone" />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label">Role</label>
+                        <select class="form-select" name="role">
+                          <% roles.forEach((role, index) => { %>
+                          <% if (index === 0) { %>
+                          <option value="<%= role.id %>" selected>
+                            <%= role.name %>
+                          </option>
+                          <% } else { %>
+                          <option value="<%= role.id %>">
+                            <%= role.name %>
+                          </option>
+                          <% } %>
+                          <% }) %>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="formFile" class="form-label">Avatar:</label>
+                      <input
+                        class="form-control"
+                        type="file"
+                        id="avatarFile"
+                        accept=".png, .jpg, .jpeg"
+                        name="avatar"
+                      />
+                    </div>
+                    <img
+                      style="max-height: 250px; display: none"
+                      alt="avatar preview"
+                      id="avatarPreview"
+                    />
                     <div class="mb-3">
                       <label class="form-label">Address:</label>
                       <textarea
