@@ -1,18 +1,32 @@
-import getConnection from "../config/database";
+import { ACCOUNT_TYPE } from "@/config/constant";
 import { prisma } from "@/config/client";
+import bcrypt from "bcrypt";
+const saltRounds = 10;
+
+const hashPassword = async (password: string) => {
+  return await bcrypt.hash(password, saltRounds);
+};
+
 const handleCreateUser = async (
   fullName: string,
   email: string,
   address: string,
+  phone: string,
+  avatar: string,
+  role: string,
 ) => {
+  const defaultPassword = await hashPassword("123456");
   //insert into database
   const newUser = await prisma.user.create({
     data: {
       fullName: fullName,
       username: email,
       address: address,
-      password: "",
-      accountType: "",
+      password: defaultPassword,
+      accountType: ACCOUNT_TYPE.SYSTEM,
+      avatar: avatar,
+      phone: phone,
+      roleId: +role,
     },
   });
   return newUser;
@@ -69,4 +83,5 @@ export {
   getUserById,
   updateUserById,
   getAllRoles,
+  hashPassword,
 };
