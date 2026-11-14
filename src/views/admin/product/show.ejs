@@ -9,7 +9,7 @@
     />
     <meta name="description" content="Hỏi Dân IT - Dự án laptopshop" />
     <meta name="author" content="Hỏi Dân IT" />
-    <title>Manage Product - Hỏi Dân IT</title>
+    <title>Manage User - Hỏi Dân IT</title>
     <link href="/admin/css/styles.css" rel="stylesheet" />
     <script
       src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"
@@ -28,9 +28,36 @@
             <h1 class="mt-4">Manage Products</h1>
             <ol class="breadcrumb mb-4">
               <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
-              <li class="breadcrumb-item active">Products</li>
+              <li class="breadcrumb-item active">Product</li>
             </ol>
-            <div>table product</div>
+            <div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <h5>Table Product</h5>
+
+                <div>
+                  <a href="/admin/create-product" class="btn btn-warning"
+                    >Create a new user</a
+                  >
+                </div>
+              </div>
+              <hr />
+              <table class="table table-hover table-bordered">
+                <thead>
+                  <th>Id</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Address</th>
+                  <th>Action</th>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
           </div>
         </main>
         <!-- footer -->

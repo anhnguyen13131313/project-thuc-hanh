@@ -9,17 +9,17 @@ import {
 } from "service/user.service";
 
 const getHomePage = async (req: Request, res: Response) => {
-  const users = await getAllUsers();
-  return res.render("home", {
-    users: users,
-  });
+  return res.render("client/home/show.ejs");
 };
+
+
 const getCreateUserPage = async (req: Request, res: Response) => {
   const roles = await getAllRoles();
   return res.render("admin/user/create", {
     roles,
   });
 };
+
 const postCreateUser = async (req: Request, res: Response) => {
   const { fullName, username, phone, role, address } = req.body;
   const file = req.file;
@@ -38,16 +38,19 @@ const getViewUser = async (req: Request, res: Response) => {
   const { id } = req.params;
   //get user by id
   const user = await getUserById(id);
-
-  return res.render("view-user.ejs", {
+  const roles = await getAllRoles();
+  return res.render("admin/user/detail.ejs", {
     user: user,
+    roles,
   });
 };
 const postUpdateUser = async (req: Request, res: Response) => {
-  const { id, fullName, email, address } = req.body;
+  const { fullName, phone, role, address, id } = req.body;
+  const file = req.file;
+  const avatar = file?.filename ?? undefined;
   //update user by Id
-  await updateUserById(id, fullName, email, address);
-  return res.redirect("/");
+  await updateUserById(id, fullName, phone, role, address, avatar);
+  return res.redirect("/admin/user");
 };
 export {
   getHomePage,

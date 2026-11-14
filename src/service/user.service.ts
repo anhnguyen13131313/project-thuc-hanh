@@ -61,17 +61,19 @@ const getUserById = async (id: any) => {
 const updateUserById = async (
   id: string,
   fullName: string,
-  email: string,
+  phone: string,
+  role: string,
   address: string,
+  avatar: string | undefined,
 ) => {
   const updatedUser = await prisma.user.update({
     where: { id: +id },
     data: {
       fullName: fullName,
-      username: email,
+      phone: phone,
+      roleId: +role,
       address: address,
-      password: "",
-      accountType: "",
+      ...(avatar !== undefined && { avatar: avatar }),
     },
   });
   return updatedUser;

@@ -14,14 +14,14 @@ import {
   getDashboardPage,
 } from "@/controllers/admin/dashboard.controller";
 import fileUploadMiddleware from "@/middleware/multer";
+import { getProductPage } from "@/controllers/client/product.controller";
+import { getAdminCreateProductPage } from "@/controllers/admin/product.controller";
 
 const router = express.Router();
 
 const webRoutes = (app: Express) => {
   router.get("/", getHomePage);
-
-  router.get("/handle-view-user/:id", getViewUser);
-  router.post("/handle-update-user", postUpdateUser);
+  router.get("/product/:id", getProductPage);
 
   //adminn route
   router.get("/admin", getDashboardPage);
@@ -33,8 +33,16 @@ const webRoutes = (app: Express) => {
     postCreateUser,
   );
   router.post("/admin/delete-user/:id", postDeleteUser);
+  router.get("/admin/view-user/:id", getViewUser);
+  router.post(
+    "/admin/update-user",
+    fileUploadMiddleware("avatar"),
+    postUpdateUser,
+  );
 
   router.get("/admin/product", getAdminProductPage);
+  router.get("/admin/create-product",fileUploadMiddleware("image", "images/product"), getAdminCreateProductPage);
+
   router.get("/admin/order", getAdminOrderPage);
 
   app.use("/", router);
