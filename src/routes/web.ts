@@ -15,7 +15,10 @@ import {
 } from "@/controllers/admin/dashboard.controller";
 import fileUploadMiddleware from "@/middleware/multer";
 import { getProductPage } from "@/controllers/client/product.controller";
-import { getAdminCreateProductPage } from "@/controllers/admin/product.controller";
+import {
+  getAdminCreateProductPage,
+  postAdminCreateProduct,
+} from "@/controllers/admin/product.controller";
 
 const router = express.Router();
 
@@ -41,7 +44,16 @@ const webRoutes = (app: Express) => {
   );
 
   router.get("/admin/product", getAdminProductPage);
-  router.get("/admin/create-product",fileUploadMiddleware("image", "images/product"), getAdminCreateProductPage);
+  router.get(
+    "/admin/create-product",
+
+    getAdminCreateProductPage,
+  );
+  router.post(
+    "/admin/create-product",
+    fileUploadMiddleware("image", "images/product"),
+    postAdminCreateProduct,
+  );
 
   router.get("/admin/order", getAdminOrderPage);
 
