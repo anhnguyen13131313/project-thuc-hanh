@@ -6,7 +6,7 @@ import {
   handleCreateUser,
   handleDeleteUser,
   updateUserById,
-} from "service/user.service";
+} from "services/user.service";
 
 const getHomePage = async (req: Request, res: Response) => {
   return res.render("client/home/show.ejs");

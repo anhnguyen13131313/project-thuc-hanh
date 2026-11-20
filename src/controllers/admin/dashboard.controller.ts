@@ -1,4 +1,5 @@
-import { getAllUsers } from "@/service/user.service";
+import { getProductList } from "@/services/admin/product.service";
+import { getAllUsers } from "@/services/user.service";
 import { Request, Response } from "express";
 const getDashboardPage = async (req: Request, res: Response) => {
   return res.render("admin/dashboard/show.ejs");
@@ -11,7 +12,8 @@ const getAdminUserPage = async (req: Request, res: Response) => {
   });
 };
 const getAdminProductPage = async (req: Request, res: Response) => {
-  return res.render("admin/product/show.ejs");
+  const products = await getProductList();
+  res.render("admin/product/show.ejs", { products });
 };
 const getAdminOrderPage = async (req: Request, res: Response) => {
   return res.render("admin/order/show.ejs");

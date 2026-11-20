@@ -1,4 +1,4 @@
-import { hashPassword } from "@/service/user.service";
+import { hashPassword } from "@/services/user.service";
 import { prisma } from "config/client";
 import { ACCOUNT_TYPE } from "config/constant";
 

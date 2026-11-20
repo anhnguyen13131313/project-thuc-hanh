@@ -1,5 +1,7 @@
+import { handleCreateProduct } from "@/services/admin/product.service";
 import { ProductSchema, TProductSchema } from "@/validation/product.schema";
 import { Request, Response } from "express";
+
 const getAdminCreateProductPage = async (req: Request, res: Response) => {
   const errors: string[] = [];
   const oldData = {
@@ -11,6 +13,7 @@ const getAdminCreateProductPage = async (req: Request, res: Response) => {
     factory: "",
     target: "",
   };
+
   return res.render("admin/product/create.ejs", { errors, oldData });
 };
 const postAdminCreateProduct = async (req: Request, res: Response) => {
@@ -34,9 +37,23 @@ const postAdminCreateProduct = async (req: Request, res: Response) => {
     };
     return res.render("admin/product/create.ejs", { errors, oldData });
   }
-
+  const file = req.file;
+  const image = file?.filename ?? "";
+  await handleCreateProduct(
+    validate.data.name,
+    validate.data.price,
+    validate.data.quantity,
+    validate.data.detailDesc,
+    validate.data.shortDesc,
+    validate.data.factory,
+    validate.data.target,
+    image,
+  );
   //success
   return res.redirect("/admin/product");
 };
 
-export { getAdminCreateProductPage, postAdminCreateProduct };
+export {
+  getAdminCreateProductPage,
+  postAdminCreateProduct,
+};
