@@ -28,4 +28,58 @@ const handleCreateProduct = async (
 const getProductList = async () => {
   return await prisma.product.findMany();
 };
-export { handleCreateProduct, getProductList };
+
+const getProductById = async (id: any) => {
+  const product = await prisma.product.findUnique({
+    where: {
+      id: +id,
+    },
+  });
+
+  return product;
+};
+
+const updateProductById = async (
+  id: number,
+  name: string,
+  price: string,
+  quantity: string,
+  detailDesc: string,
+  shortDesc: string,
+  factory: string,
+  target: string,
+  image: string,
+) => {
+  const updatedProduct = await prisma.product.update({
+    where: {
+      id: +id,
+    },
+    data: {
+      name,
+      price: +price,
+      quantity: +quantity,
+      detailDesc,
+      shortDesc,
+      factory,
+      target,
+      ...(image ? { image } : {}),
+    },
+  });
+
+  return updatedProduct;
+};
+
+const handleDeleteProduct = async (id: any) => {
+  await prisma.product.delete({
+    where: {
+      id: +id,
+    },
+  });
+};
+export {
+  handleCreateProduct,
+  getProductList,
+  getProductById,
+  updateProductById,
+  handleDeleteProduct,
+};

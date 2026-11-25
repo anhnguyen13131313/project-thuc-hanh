@@ -1,4 +1,9 @@
-import { handleCreateProduct } from "@/services/admin/product.service";
+import {
+  getProductById,
+  handleCreateProduct,
+  handleDeleteProduct,
+  updateProductById,
+} from "@/services/admin/product.service";
 import { ProductSchema, TProductSchema } from "@/validation/product.schema";
 import { Request, Response } from "express";
 
@@ -53,7 +58,46 @@ const postAdminCreateProduct = async (req: Request, res: Response) => {
   return res.redirect("/admin/product");
 };
 
+const getViewProduct = async (req: Request, res: Response) => {
+  const { id } = req.params;
+
+  const product = await getProductById(id);
+
+  return res.render("admin/product/detail.ejs", { product });
+};
+
+const postUpdateProduct = async (req: Request, res: Response) => {
+  const { id, name, price, quantity, detailDesc, shortDesc, factory, target } =
+    req.body ;
+  const file = req.file;
+  const image = file?.filename ?? "";
+
+  await updateProductById(
+    id,
+    name,
+    price,
+    quantity,
+    detailDesc,
+    shortDesc,
+    factory,
+    target,
+    image,
+  );
+
+  return res.redirect("/admin/product");
+};
+
+const postDeleteProduct = async (req: Request, res: Response) => {
+  const { id } = req.params;
+
+  await handleDeleteProduct(id);
+  return res.redirect("/admin/product");
+};
+
 export {
   getAdminCreateProductPage,
   postAdminCreateProduct,
+  getViewProduct,
+  postUpdateProduct,
+  postDeleteProduct,
 };
