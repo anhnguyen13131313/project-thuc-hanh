@@ -25,6 +25,7 @@ import {
 import {
   getLoginPage,
   getRegisterPage,
+  postRegister,
 } from "@/controllers/client/auth.controller";
 
 const router = express.Router();
@@ -32,6 +33,9 @@ const router = express.Router();
 const webRoutes = (app: Express) => {
   router.get("/", getHomePage);
   router.get("/product/:id", getProductPage);
+  router.get("/login", getLoginPage);
+  router.get("/register", getRegisterPage);
+  router.post("/register", postRegister);
 
   //adminn route
   router.get("/admin", getDashboardPage);
@@ -71,9 +75,6 @@ const webRoutes = (app: Express) => {
   router.post("/admin/delete-product/:id", postDeleteProduct);
 
   router.get("/admin/order", getAdminOrderPage);
-
-  router.get("/login", getLoginPage);
-  router.get("/register", getRegisterPage);
 
   app.use("/", router);
 };
