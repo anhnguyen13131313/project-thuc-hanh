@@ -27,18 +27,33 @@ import {
   getRegisterPage,
   postRegister,
 } from "@/controllers/client/auth.controller";
+import passport from "passport";
 
 const router = express.Router();
 
 const webRoutes = (app: Express) => {
+  // ==================== CLIENT ROUTES ====================
+  // Home & Product
   router.get("/", getHomePage);
   router.get("/product/:id", getProductPage);
+
+  // Auth (Login / Register)
   router.get("/login", getLoginPage);
+  router.post(
+    "/login",
+    passport.authenticate("local", {
+      successRedirect: "/",
+      failureRedirect: "/login",
+    }),
+  );
   router.get("/register", getRegisterPage);
   router.post("/register", postRegister);
 
-  //adminn route
+  // ==================== ADMIN ROUTES ====================
+  // Dashboard
   router.get("/admin", getDashboardPage);
+
+  // User Management
   router.get("/admin/user", getAdminUserPage);
   router.get("/admin/create-user", getCreateUserPage);
   router.post(
@@ -46,26 +61,22 @@ const webRoutes = (app: Express) => {
     fileUploadMiddleware("avatar"),
     postCreateUser,
   );
-  router.post("/admin/delete-user/:id", postDeleteUser);
   router.get("/admin/view-user/:id", getViewUser);
   router.post(
     "/admin/update-user",
     fileUploadMiddleware("avatar"),
     postUpdateUser,
   );
+  router.post("/admin/delete-user/:id", postDeleteUser);
 
+  // Product Management
   router.get("/admin/product", getAdminProductPage);
-  router.get(
-    "/admin/create-product",
-
-    getAdminCreateProductPage,
-  );
+  router.get("/admin/create-product", getAdminCreateProductPage);
   router.post(
     "/admin/create-product",
     fileUploadMiddleware("image", "images/product"),
     postAdminCreateProduct,
   );
-
   router.get("/admin/view-product/:id", getViewProduct);
   router.post(
     "/admin/update-product",
@@ -74,6 +85,7 @@ const webRoutes = (app: Express) => {
   );
   router.post("/admin/delete-product/:id", postDeleteProduct);
 
+  // Order Management
   router.get("/admin/order", getAdminOrderPage);
 
   app.use("/", router);

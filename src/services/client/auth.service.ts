@@ -1,5 +1,5 @@
 import { prisma } from "@/config/client";
-import { hashPassword } from "../user.service";
+import { comparePassword, hashPassword } from "../user.service";
 import { ACCOUNT_TYPE } from "@/config/constant";
 const isEmailExist = async (email: string) => {
   const user = await prisma.user.findUnique({
@@ -39,4 +39,29 @@ const registerNewUser = async (
   return newUser;
 };
 
-export { isEmailExist, registerNewUser };
+const handleLogin = async (
+  username: string,
+  password: string,
+  callback: any,
+) => {
+  //check user exits in dabase
+  const user = await prisma.user.findUnique({
+    where: { username },
+  });
+  if (!user) {
+    return callback(null, false, {
+      message: "username not Found",
+    });
+  }
+  //compare password
+  const isMatch = await comparePassword(password, user.password);
+  if (!isMatch) {
+    return callback(null, false, {
+      message: "Invalid password",
+    });
+  }
+
+  return callback(null, user);
+};
+
+export { isEmailExist, registerNewUser, handleLogin };

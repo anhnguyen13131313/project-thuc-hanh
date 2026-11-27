@@ -3,6 +3,8 @@ import express from "express";
 import "dotenv/config";
 import webRoutes from "./routes/web";
 import initDataBase from "./config/seed";
+import passport from "passport";
+import configPassportLocal from "src/middleware/passport.local";
 // import { z } from "zod";
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -14,6 +16,9 @@ app.set("views", __dirname + "/views");
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
+//config passport
+app.use(passport.initialize());
+configPassportLocal();
 //config routes
 webRoutes(app);
 //config static file: images/css/js

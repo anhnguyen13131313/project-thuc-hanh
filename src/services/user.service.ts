@@ -6,7 +6,9 @@ const saltRounds = 10;
 const hashPassword = async (password: string) => {
   return await bcrypt.hash(password, saltRounds);
 };
-
+const comparePassword = async (plainText: string, hashPassword: string) => {
+  return await bcrypt.compare(plainText, hashPassword);
+};
 const handleCreateUser = async (
   fullName: string,
   email: string,
@@ -86,4 +88,5 @@ export {
   updateUserById,
   getAllRoles,
   hashPassword,
+  comparePassword,
 };
